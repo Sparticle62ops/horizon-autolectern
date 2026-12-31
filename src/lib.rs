@@ -111,7 +111,7 @@ impl mod_api::Hooks for Mod {
             let mut al = AutoLectern::new();
             al.on_initialize_client(config_path());
             let mut dispatcher = commands_seam::CommandDispatcher::new();
-            commands_seam::AutoLec::register(&mut dispatcher, &commands_seam::CommandBuildContext);
+            commands_seam::AutoLec::register(&mut dispatcher, &commands_seam::CommandBuildContext::default());
             Mutex::new(State { al, dispatcher })
         });
     }
